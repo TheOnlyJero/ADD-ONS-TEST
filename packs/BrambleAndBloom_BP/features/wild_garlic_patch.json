@@ -5,22 +5,24 @@
       "identifier": "bramble:wild_garlic_patch"
     },
     "places_feature": "bramble:wild_garlic_single",
-    "iterations": 9,
     "project_input_to_floor": true,
-    "x": {
-      "distribution": "gaussian",
-      "extent": [
-        -3,
-        3
-      ]
-    },
-    "y": 0,
-    "z": {
-      "distribution": "gaussian",
-      "extent": [
-        -3,
-        3
-      ]
+    "distribution": {
+      "iterations": 9,
+      "x": {
+        "distribution": "gaussian",
+        "extent": [
+          -3,
+          3
+        ]
+      },
+      "y": 0,
+      "z": {
+        "distribution": "gaussian",
+        "extent": [
+          -3,
+          3
+        ]
+      }
     }
   }
 }

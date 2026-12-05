@@ -23,3 +23,7 @@
   (`P.selout`). Vanilla Bedrock textures (bedrock-samples) were used only as a style and palette reference.
   The mortar is a block model, so instead of an outline its faces get a lit top edge and a dark base edge.
 * **Name:** Bramble & Bloom; namespace `bramble`.
+* **v1.0.1 world-gen fix (after playtest: no wild plants appeared).** Two errors, both confirmed against the
+  official Features documentation shipped in bedrock-samples 1.26.60: scatter features must nest `iterations`
+  and `x`/`y`/`z` inside a `distribution` object, and `may_attach_to.min_sides_must_attach` defaults to 4, so
+  listing only `bottom` could never succeed. Both are fixed and `tools/build.py` now flags either mistake.

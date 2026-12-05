@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "packs", "BrambleAndBloom_BP")
 RP = os.path.join(ROOT, "packs", "BrambleAndBloom_RP")
 NS = "bramble"
-VERSION = [1, 0, 0]
+VERSION = [1, 0, 1]
 MIN_ENGINE = [1, 26, 60]          # Minecraft Bedrock 26.60 (latest stable at build time)
 BLOCK_FMT = "1.26.50"             # see DECISIONS.md (avoids the 1.26.60 collision_box array change)
 ITEM_FMT = "1.26.50"
@@ -267,14 +267,16 @@ def patch_feature(fid, block, soil, size, spread):
         "places_block": {"name": f"{NS}:{block}", "states": {f"{NS}:growth": 3}} if block in CROPS else f"{NS}:{block}",
         "enforce_placement_rules": True, "enforce_survivability_rules": True,
         "may_replace": ["minecraft:air"],
-        "may_attach_to": {"bottom": soil}}}
+        "may_attach_to": {"min_sides_must_attach": 1, "bottom": soil}}}
     scatter = {"format_version": "1.13.0", "minecraft:scatter_feature": {
         "description": {"identifier": f"{NS}:{fid}_patch"},
         "places_feature": f"{NS}:{fid}_single",
-        "iterations": size, "project_input_to_floor": True,
-        "x": {"distribution": "gaussian", "extent": [-spread, spread]},
-        "y": 0,
-        "z": {"distribution": "gaussian", "extent": [-spread, spread]}}}
+        "project_input_to_floor": True,
+        "distribution": {  # ScatterParams must be nested under "distribution" (bedrock-samples Features docs)
+            "iterations": size,
+            "x": {"distribution": "gaussian", "extent": [-spread, spread]},
+            "y": 0,
+            "z": {"distribution": "gaussian", "extent": [-spread, spread]}}}}
     return single, scatter
 
 def any_tag(*tags):
@@ -411,7 +413,7 @@ def build():
     write(os.path.join(BP, "features", "cave_glowcap_single.json"), {"format_version": "1.13.0", "minecraft:single_block_feature": {
         "description": {"identifier": f"{NS}:cave_glowcap_single"}, "places_block": f"{NS}:glowcap",
         "enforce_placement_rules": True, "enforce_survivability_rules": True,
-        "may_replace": ["minecraft:air"], "may_attach_to": {"bottom": CAVE_SOIL}}})
+        "may_replace": ["minecraft:air"], "may_attach_to": {"min_sides_must_attach": 1, "bottom": CAVE_SOIL}}})
     write(os.path.join(BP, "feature_rules", "cave_glowcap_rule.json"), {"format_version": "1.13.0", "minecraft:feature_rules": {
         "description": {"identifier": f"{NS}:cave_glowcap_rule", "places_feature": f"{NS}:cave_glowcap_single"},
         "conditions": {"placement_pass": "underground_pass",
@@ -498,6 +500,14 @@ def validate():
         d = list(load(os.path.join(BP, "features", f)).values())[1]
         if "places_feature" in d and d["places_feature"] not in feats:
             errors.append(f"{f}: unknown feature {d['places_feature']}")
+        if "places_feature" in d and "minecraft:scatter_feature" in load(os.path.join(BP, "features", f)):
+            if "distribution" not in d or "iterations" not in d["distribution"]:
+                errors.append(f"{f}: scatter params must be inside 'distribution'")
+        ma = d.get("may_attach_to")
+        if ma is not None:
+            sides = [k for k in ma if k not in ("min_sides_must_attach", "auto_rotate")]
+            if len(sides) < ma.get("min_sides_must_attach", 4):
+                errors.append(f"{f}: may_attach_to lists {len(sides)} side(s) but min_sides_must_attach is {ma.get('min_sides_must_attach', 4)}")
         pb = d.get("places_block")
         if pb:
             n = pb["name"] if isinstance(pb, dict) else pb

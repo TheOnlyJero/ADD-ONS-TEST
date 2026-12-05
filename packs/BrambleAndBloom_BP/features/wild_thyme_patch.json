@@ -5,22 +5,24 @@
       "identifier": "bramble:wild_thyme_patch"
     },
     "places_feature": "bramble:wild_thyme_single",
-    "iterations": 7,
     "project_input_to_floor": true,
-    "x": {
-      "distribution": "gaussian",
-      "extent": [
-        -3,
-        3
-      ]
-    },
-    "y": 0,
-    "z": {
-      "distribution": "gaussian",
-      "extent": [
-        -3,
-        3
-      ]
+    "distribution": {
+      "iterations": 7,
+      "x": {
+        "distribution": "gaussian",
+        "extent": [
+          -3,
+          3
+        ]
+      },
+      "y": 0,
+      "z": {
+        "distribution": "gaussian",
+        "extent": [
+          -3,
+          3
+        ]
+      }
     }
   }
 }
