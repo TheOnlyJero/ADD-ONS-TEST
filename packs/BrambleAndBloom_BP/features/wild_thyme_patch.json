@@ -6,23 +6,21 @@
     },
     "places_feature": "bramble:wild_thyme_single",
     "project_input_to_floor": true,
-    "distribution": {
-      "iterations": 7,
-      "x": {
-        "distribution": "gaussian",
-        "extent": [
-          -3,
-          3
-        ]
-      },
-      "y": 0,
-      "z": {
-        "distribution": "gaussian",
-        "extent": [
-          -3,
-          3
-        ]
-      }
+    "iterations": 7,
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
     }
   }
 }

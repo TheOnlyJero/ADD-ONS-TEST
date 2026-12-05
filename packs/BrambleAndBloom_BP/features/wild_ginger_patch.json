@@ -6,23 +6,21 @@
     },
     "places_feature": "bramble:wild_ginger_single",
     "project_input_to_floor": true,
-    "distribution": {
-      "iterations": 5,
-      "x": {
-        "distribution": "gaussian",
-        "extent": [
-          -2,
-          2
-        ]
-      },
-      "y": 0,
-      "z": {
-        "distribution": "gaussian",
-        "extent": [
-          -2,
-          2
-        ]
-      }
+    "iterations": 5,
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -2,
+        2
+      ]
     }
   }
 }

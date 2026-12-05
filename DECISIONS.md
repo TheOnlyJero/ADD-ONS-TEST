@@ -35,3 +35,10 @@
   next to `minecraft:block_placer`; only one of them can ever succeed per click, because the spot is then taken.
 * **v1.1.0 expansion:** four more discoveries (chamomile, ginger, cloudberry, sea fennel), six foods, the Copper
   Watering Can (durability doubles as the water gauge, so the vanilla bar shows how full it is), more Mortar recipes.
+* **v1.1.1 (from the real in-game content log).** The log proved two earlier assumptions wrong:
+  `material_instances.*.ambient_occlusion` must be a number (boolean rejected, which made every plant block fail
+  to register, and with it seeds, world generation and the custom components), and `minecraft:scatter_feature`
+  rejects a nested `distribution` child even though the bundled docs example shows one. Plant blocks now copy the
+  shape of Mojang's own data-driven plant `red_shrub.block.json` (bedrock-samples 1.26.60): object-form cross
+  geometry, `alpha_test_single_sided`, `ambient_occlusion: 0.0`, `movable: popped`. Scatter params are top-level
+  again. The almanac recipe uses book + wheat with a book unlock (the log rejected the seeds ingredient).

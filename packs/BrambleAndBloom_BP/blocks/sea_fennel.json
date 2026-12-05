@@ -17,12 +17,17 @@
       }
     },
     "components": {
-      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.cross"
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "bramble_sea_fennel_stage_0",
-          "render_method": "alpha_test",
-          "face_dimming": false
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0.0
         }
       },
       "minecraft:collision_box": false,
@@ -94,8 +99,8 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "bramble_sea_fennel_stage_0",
-              "render_method": "alpha_test",
-              "face_dimming": false
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0.0
             }
           },
           "minecraft:selection_box": {
@@ -119,8 +124,8 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "bramble_sea_fennel_stage_1",
-              "render_method": "alpha_test",
-              "face_dimming": false
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0.0
             }
           },
           "minecraft:selection_box": {
@@ -144,8 +149,8 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "bramble_sea_fennel_stage_2",
-              "render_method": "alpha_test",
-              "face_dimming": false
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0.0
             }
           },
           "minecraft:selection_box": {
@@ -169,8 +174,8 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "bramble_sea_fennel_stage_3",
-              "render_method": "alpha_test",
-              "face_dimming": false
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0.0
             }
           },
           "minecraft:selection_box": {

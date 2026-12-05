@@ -9,12 +9,17 @@
       }
     },
     "components": {
-      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.cross"
+      },
+      "minecraft:movable": {
+        "movement_type": "popped"
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "bramble_glowcap",
-          "render_method": "alpha_test",
-          "face_dimming": false
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0.0
         }
       },
       "minecraft:collision_box": false,

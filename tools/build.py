@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "packs", "BrambleAndBloom_BP")
 RP = os.path.join(ROOT, "packs", "BrambleAndBloom_RP")
 NS = "bramble"
-VERSION = [1, 1, 0]
+VERSION = [1, 1, 1]
 MIN_ENGINE = [1, 26, 60]          # Minecraft Bedrock 26.60 (latest stable at build time)
 BLOCK_FMT = "1.26.60"             # validated against bedrock-samples json_schemas/server/block/1.26.60
 ITEM_FMT = "1.26.50"
@@ -129,8 +129,9 @@ def loot_table(entries):
         pools.append({"rolls": 1, "entries": [e]})
     return {"pools": pools}
 
-def mi(texture, method="alpha_test"):
-    return {"*": {"texture": texture, "render_method": method, "face_dimming": False}}
+def mi(texture, method="alpha_test_single_sided"):
+    # mirrors Mojang's own data-driven plant (bedrock-samples behavior_pack/blocks/red_shrub.block.json)
+    return {"*": {"texture": texture, "render_method": method, "ambient_occlusion": 0.0}}
 
 def crop_block(cid, c):
     soil = FARM_SOIL + WILD_SOIL + c.get("extra_soil", [])  # wild plants survive on soil; seeds go on farmland
@@ -151,7 +152,8 @@ def crop_block(cid, c):
                 "states": {f"{NS}:growth": {"values": {"min": 0, "max": 3}}},
             },
             "components": {
-                "minecraft:geometry": "minecraft:geometry.cross",
+                "minecraft:geometry": {"identifier": "minecraft:geometry.cross"},
+                "minecraft:movable": {"movement_type": "popped"},
                 "minecraft:material_instances": mi(f"{NS}_{cid}_stage_0"),
                 "minecraft:collision_box": False,
                 "minecraft:selection_box": {"origin": [-6, 0, -6], "size": [12, 6, 12]},
@@ -172,7 +174,8 @@ def crop_block(cid, c):
 def fungus_block(fid, light, soil, color, sel_h, spread):
     spread = {**spread, "soil": soil}
     comps = {
-        "minecraft:geometry": "minecraft:geometry.cross",
+        "minecraft:geometry": {"identifier": "minecraft:geometry.cross"},
+                "minecraft:movable": {"movement_type": "popped"},
         "minecraft:material_instances": mi(f"{NS}_{fid}"),
         "minecraft:collision_box": False,
         "minecraft:selection_box": {"origin": [-5, 0, -5], "size": [10, sel_h, 10]},
@@ -265,7 +268,7 @@ def shapeless(rid, ingredients, result, count=1):
             if c > 1:
                 e["count"] = c
             ing.append(e)
-    unlock = [{"item": e["item"]} for e in ing if "item" in e and e["item"].startswith(NS)] or [{"context": "AlwaysUnlocked"}]
+    unlock = [{"item": e["item"]} for e in ing if "item" in e and e["item"].startswith(NS)] or [{"item": ing[0]["item"]}]
     return {"format_version": "1.20.10", "minecraft:recipe_shapeless": {
         "description": {"identifier": f"{NS}:{rid}"}, "tags": ["crafting_table"],
         "unlock": unlock[:1], "ingredients": ing, "result": {"item": I(result), "count": count}}}
@@ -286,7 +289,7 @@ RECIPES = [
     shapeless("herb_roasted_potato", [("minecraft:baked_potato", 2), "thyme_sprig"], "herb_roasted_potato", 2),
     shapeless("bramble_pie", [("blackberries", 3), "minecraft:sugar", "minecraft:egg"], "bramble_pie"),
     shapeless("bloom_meal", [("minecraft:bone_meal", 2), "saffron_threads"], "bloom_meal", 2),
-    shapeless("foragers_almanac", ["minecraft:book", "minecraft:wheat_seeds"], "foragers_almanac"),
+    shapeless("foragers_almanac", ["minecraft:book", "minecraft:wheat"], "foragers_almanac"),
     shapeless("orange_dye_from_saffron", ["saffron_threads"], "minecraft:orange_dye"),
     shapeless("purple_dye_from_blackberries", [("blackberries", 2)], "minecraft:purple_dye"),
     shapeless("thyme_seeds_from_sprig", ["thyme_sprig"], "thyme_seeds"),
@@ -318,12 +321,13 @@ def patch_feature(fid, block, soil, size, spread):
     scatter = {"format_version": "1.13.0", "minecraft:scatter_feature": {
         "description": {"identifier": f"{NS}:{fid}_patch"},
         "places_feature": f"{NS}:{fid}_single",
+        # The in-game parser rejects a nested "distribution" child (content log: "child 'distribution' not
+        # valid here"), so the scatter params sit at the top level, as in the Bedrock Wiki 1.13.0 example.
         "project_input_to_floor": True,
-        "distribution": {  # ScatterParams must be nested under "distribution" (bedrock-samples Features docs)
-            "iterations": size,
-            "x": {"distribution": "gaussian", "extent": [-spread, spread]},
-            "y": 0,
-            "z": {"distribution": "gaussian", "extent": [-spread, spread]}}}}
+        "iterations": size,
+        "x": {"distribution": "gaussian", "extent": [-spread, spread]},
+        "y": 0,
+        "z": {"distribution": "gaussian", "extent": [-spread, spread]}}}
     return single, scatter
 
 def any_tag(*tags):
@@ -570,8 +574,8 @@ def validate():
         if "places_feature" in d and d["places_feature"] not in feats:
             errors.append(f"{f}: unknown feature {d['places_feature']}")
         if "places_feature" in d and "minecraft:scatter_feature" in load(os.path.join(BP, "features", f)):
-            if "distribution" not in d or "iterations" not in d["distribution"]:
-                errors.append(f"{f}: scatter params must be inside 'distribution'")
+            if "distribution" in d or "iterations" not in d:
+                errors.append(f"{f}: scatter params must be top-level (game rejects a 'distribution' child)")
         ma = d.get("may_attach_to")
         if ma is not None:
             sides = [k for k in ma if k not in ("min_sides_must_attach", "auto_rotate")]

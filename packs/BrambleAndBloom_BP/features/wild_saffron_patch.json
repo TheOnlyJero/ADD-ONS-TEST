@@ -6,23 +6,21 @@
     },
     "places_feature": "bramble:wild_saffron_single",
     "project_input_to_floor": true,
-    "distribution": {
-      "iterations": 6,
-      "x": {
-        "distribution": "gaussian",
-        "extent": [
-          -3,
-          3
-        ]
-      },
-      "y": 0,
-      "z": {
-        "distribution": "gaussian",
-        "extent": [
-          -3,
-          3
-        ]
-      }
+    "iterations": 6,
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
     }
   }
 }
