@@ -42,3 +42,7 @@
   shape of Mojang's own data-driven plant `red_shrub.block.json` (bedrock-samples 1.26.60): object-form cross
   geometry, `alpha_test_single_sided`, `ambient_occlusion: 0.0`, `movable: popped`. Scatter params are top-level
   again. The almanac recipe uses book + wheat with a book unlock (the log rejected the seeds ingredient).
+* **v1.1.2:** `minecraft:rooted_dirt` → `minecraft:dirt_with_roots` (content log). Every `minecraft:` block/item id
+  in the packs and script is now cross-checked against `@minecraft/vanilla-data` 1.26.60, particles against
+  bedrock-samples `resource_pack/particles`, and script sounds against `sound_definitions.json`
+  (`ui.toast.challenge_complete` → `random.toast`).

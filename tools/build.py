@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "packs", "BrambleAndBloom_BP")
 RP = os.path.join(ROOT, "packs", "BrambleAndBloom_RP")
 NS = "bramble"
-VERSION = [1, 1, 1]
+VERSION = [1, 1, 2]
 MIN_ENGINE = [1, 26, 60]          # Minecraft Bedrock 26.60 (latest stable at build time)
 BLOCK_FMT = "1.26.60"             # validated against bedrock-samples json_schemas/server/block/1.26.60
 ITEM_FMT = "1.26.50"
@@ -37,7 +37,7 @@ def write(path, data):
 # ----------------------------------------------------------------------------------------------
 FARM_SOIL = ["minecraft:farmland"]
 WILD_SOIL = ["minecraft:grass_block", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:podzol",
-             "minecraft:rooted_dirt", "minecraft:moss_block", "minecraft:mycelium"]
+             "minecraft:dirt_with_roots", "minecraft:moss_block", "minecraft:mycelium"]
 
 # name, display, stage heights (px), soil, map colour, loot per stage group
 CROPS = {
@@ -452,7 +452,7 @@ def build():
             terrain[f"{NS}_{cid}_stage_{s}"] = {"textures": f"textures/blocks/bramble/{cid}_stage_{s}"}
         blocks_rp[f"{NS}:{cid}"] = {"sound": "sweet_berry_bush" if c.get("bush") else "grass"}
     write(os.path.join(BP, "blocks", "chanterelle.json"), fungus_block("chanterelle", 0,
-          ["minecraft:grass_block", "minecraft:podzol", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:rooted_dirt", "minecraft:moss_block", "minecraft:mycelium"],
+          ["minecraft:grass_block", "minecraft:podzol", "minecraft:dirt", "minecraft:coarse_dirt", "minecraft:dirt_with_roots", "minecraft:moss_block", "minecraft:mycelium"],
           "#d99a2b", 9, {"mode": "shade", "chance": 0.1, "max_nearby": 5}))
     write(os.path.join(BP, "blocks", "glowcap.json"), fungus_block("glowcap", 6, CAVE_SOIL + ["minecraft:mycelium", "minecraft:podzol", "minecraft:mossy_cobblestone", "minecraft:cobblestone"],
           "#4fd6c8", 13, {"mode": "dark", "chance": 0.08, "max_nearby": 6}))
@@ -649,6 +649,25 @@ def validate():
     for m in re.findall(r'textures/(?:items|blocks)/bramble/[a-z_]+', src):
         if not png(m):
             errors.append(f"script icon path missing: {m}")
+    # vanilla ids: compare against @minecraft/vanilla-data (if installed; path via VANILLA_DATA)
+    vd = os.environ.get("VANILLA_DATA")
+    if vd and os.path.isdir(vd):
+        known_v = set()
+        for fn in ("mojang-block.d.ts", "mojang-item.d.ts"):
+            known_v |= set(re.findall(r'"(minecraft:[a-z0-9_]+)"', open(os.path.join(vd, fn), encoding="utf-8").read()))
+        texts = []
+        for d in ("blocks", "items", "recipes", "features", "loot_tables"):
+            for dp, _, fs in os.walk(os.path.join(BP, d)):
+                for fn in fs:
+                    texts.append(json.dumps(load(os.path.join(dp, fn))))
+        for m in set(re.findall(r'"(minecraft:[a-z0-9_]+)"', " ".join(texts) + src)):
+            if m in known_v:
+                continue
+            if re.match(r"minecraft:(block|item|recipe_|feature_rules|single_block_feature|scatter_feature|biome_filter|player|inventory|equippable|tags|is_tool|stone_crafting_materials|crop_growth_emitter|villager_happy|water_splash_particle)", m):
+                continue
+            if any(m == k for t in texts for k in re.findall(r'"(minecraft:[a-z_]+)":', t)):
+                continue  # component names
+            errors.append(f"unknown vanilla id {m}")
     return errors
 
 def package():

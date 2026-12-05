@@ -533,7 +533,7 @@ function discover(player, typeId) {
       if (!player.isValid) return;
       player.onScreenDisplay.setTitle({ translate: "bramble.complete.title" }, { subtitle: { translate: "bramble.complete.subtitle" }, fadeInDuration: 10, stayDuration: 70, fadeOutDuration: 20 });
       player.sendMessage({ translate: "bramble.complete.chat" });
-      player.playSound("ui.toast.challenge_complete");
+      player.playSound("random.toast");
       player.dimension.spawnItem(new ItemStack("bramble:bloom_meal", 16), player.location);
     }, 80);
   }
