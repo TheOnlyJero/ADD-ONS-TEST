@@ -1,0 +1,39 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:sea_fennel",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.crop"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_sea_fennel",
+      "minecraft:display_name": {
+        "value": "item.bramble:sea_fennel.name"
+      },
+      "bramble:planter": {
+        "block": "bramble:sea_fennel",
+        "soil": [
+          "minecraft:farmland",
+          "minecraft:sand",
+          "minecraft:red_sand",
+          "minecraft:gravel"
+        ]
+      },
+      "minecraft:block_placer": {
+        "block": "bramble:sea_fennel",
+        "use_on": [
+          "minecraft:farmland",
+          "minecraft:sand",
+          "minecraft:red_sand",
+          "minecraft:gravel"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      }
+    }
+  }
+}

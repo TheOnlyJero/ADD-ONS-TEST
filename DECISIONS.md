@@ -27,3 +27,11 @@
   official Features documentation shipped in bedrock-samples 1.26.60: scatter features must nest `iterations`
   and `x`/`y`/`z` inside a `distribution` object, and `may_attach_to.min_sides_must_attach` defaults to 4, so
   listing only `bottom` could never succeed. Both are fixed and `tools/build.py` now flags either mistake.
+* **v1.1.0 placement fix (after playtest: seeds would not plant).** Validating every block and item against
+  Mojang's official JSON schemas (bedrock-samples 1.26.60 `metadata/json_schemas`) flagged the crop blocks:
+  integer block states must use the `{"values": {"min", "max"}}` form, `ambient_occlusion` is a number, and
+  1.26.60 collision boxes are arrays. Blocks now use format 1.26.60 and pass the schemas with 0 errors
+  (`tools/schema_check.py`). Seeds also carry a `bramble:planter` script component as a second planting path
+  next to `minecraft:block_placer`; only one of them can ever succeed per click, because the spot is then taken.
+* **v1.1.0 expansion:** four more discoveries (chamomile, ginger, cloudberry, sea fennel), six foods, the Copper
+  Watering Can (durability doubles as the water gauge, so the vanilla bar shows how full it is), more Mortar recipes.

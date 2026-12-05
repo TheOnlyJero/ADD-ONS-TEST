@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:foragers_salad",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_foragers_salad",
+      "minecraft:display_name": {
+        "value": "item.bramble:foragers_salad.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:food": {
+        "nutrition": 10,
+        "saturation_modifier": 0.9,
+        "using_converts_to": "minecraft:bowl"
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "bramble:food_effects": {
+        "effects": [
+          [
+            "health_boost",
+            120,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

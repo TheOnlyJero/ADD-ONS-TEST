@@ -1,0 +1,24 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:copper_watering_can",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_copper_watering_can",
+      "minecraft:display_name": {
+        "value": "item.bramble:copper_watering_can.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 33
+      },
+      "bramble:watering_can": {
+        "radius": 1
+      }
+    }
+  }
+}

@@ -13,6 +13,12 @@
       "minecraft:display_name": {
         "value": "item.bramble:saffron_corm.name"
       },
+      "bramble:planter": {
+        "block": "bramble:saffron_crocus",
+        "soil": [
+          "minecraft:farmland"
+        ]
+      },
       "minecraft:block_placer": {
         "block": "bramble:saffron_crocus",
         "use_on": [

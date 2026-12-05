@@ -13,6 +13,19 @@
       "minecraft:display_name": {
         "value": "item.bramble:blackberries.name"
       },
+      "bramble:planter": {
+        "block": "bramble:bramble",
+        "soil": [
+          "minecraft:farmland",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:rooted_dirt",
+          "minecraft:moss_block",
+          "minecraft:mycelium"
+        ]
+      },
       "minecraft:block_placer": {
         "block": "bramble:bramble",
         "use_on": [

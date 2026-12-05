@@ -13,7 +13,8 @@
     "enforce_placement_rules": true,
     "enforce_survivability_rules": true,
     "may_replace": [
-      "minecraft:air"
+      "minecraft:air",
+      "minecraft:snow_layer"
     ],
     "may_attach_to": {
       "min_sides_must_attach": 1,

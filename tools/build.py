@@ -11,9 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "packs", "BrambleAndBloom_BP")
 RP = os.path.join(ROOT, "packs", "BrambleAndBloom_RP")
 NS = "bramble"
-VERSION = [1, 0, 1]
+VERSION = [1, 1, 0]
 MIN_ENGINE = [1, 26, 60]          # Minecraft Bedrock 26.60 (latest stable at build time)
-BLOCK_FMT = "1.26.50"             # see DECISIONS.md (avoids the 1.26.60 collision_box array change)
+BLOCK_FMT = "1.26.60"             # validated against bedrock-samples json_schemas/server/block/1.26.60
 ITEM_FMT = "1.26.50"
 SERVER_VER = "2.11.0"             # @minecraft/server stable in 26.60
 SERVER_UI_VER = "2.3.0"           # @minecraft/server-ui stable in 26.60
@@ -49,7 +49,18 @@ CROPS = {
                            young=[("saffron_corm", 1, 1)], mature=[("saffron_threads", 1, 2), ("saffron_corm", 1, 2)]),
     "bramble": dict(display="Bramble", heights=[7, 10, 14, 16], color="#3d6b2f",
                     young=[("blackberries", 1, 1)], mature=[("blackberries", 2, 3)], bush=True),
+    "chamomile": dict(display="Chamomile", heights=[4, 7, 10, 12], color="#d8dca0",
+                      young=[("chamomile_flowers", 1, 1)], mature=[("chamomile_flowers", 2, 4)]),
+    "ginger": dict(display="Ginger", heights=[5, 8, 12, 15], color="#6f9a3e",
+                   young=[("ginger_root", 1, 1)], mature=[("ginger_root", 2, 4)]),
+    "cloudberry": dict(display="Cloudberry", heights=[4, 6, 8, 11], color="#e8902c",
+                       young=[("cloudberries", 1, 1)], mature=[("cloudberries", 2, 3)], bush=True,
+                       extra_soil=["minecraft:snow"]),
+    "sea_fennel": dict(display="Sea Fennel", heights=[4, 7, 9, 14], color="#7fa596",
+                       young=[("sea_fennel", 1, 1)], mature=[("sea_fennel", 2, 3)],
+                       extra_soil=["minecraft:sand", "minecraft:red_sand", "minecraft:gravel"]),
 }
+SAND = ["minecraft:sand", "minecraft:red_sand", "minecraft:gravel"]
 
 # items: id -> spec
 ITEMS = {
@@ -64,7 +75,28 @@ ITEMS = {
                          on=FARM_SOIL + WILD_SOIL, food=dict(nutrition=2, saturation_modifier=0.4), compost=30),
     "chanterelle": dict(name="Chanterelle", cat="nature", group="minecraft:itemGroup.name.mushroom", place="chanterelle", replace=True, compost=65),
     "glowcap": dict(name="Glowcap", cat="nature", group="minecraft:itemGroup.name.mushroom", place="glowcap", replace=True, compost=65),
+    "chamomile_flowers": dict(name="Chamomile Flowers", cat="nature", group="minecraft:itemGroup.name.crop", place="chamomile", on=FARM_SOIL, compost=65),
+    "ginger_root": dict(name="Ginger Root", cat="nature", group="minecraft:itemGroup.name.crop", place="ginger", on=FARM_SOIL, compost=65),
+    "cloudberries": dict(name="Cloudberries", cat="nature", group="minecraft:itemGroup.name.crop", place="cloudberry",
+                         on=FARM_SOIL + WILD_SOIL, food=dict(nutrition=3, saturation_modifier=0.4), compost=30),
+    "sea_fennel": dict(name="Sea Fennel", cat="nature", group="minecraft:itemGroup.name.crop", place="sea_fennel", on=FARM_SOIL + SAND, compost=30),
     # products
+    "chamomile_tea": dict(name="Chamomile Tea", cat="items", stack=16, drink=True,
+                          food=dict(nutrition=3, saturation_modifier=0.5, can_always_eat=True, using_converts_to="minecraft:glass_bottle"),
+                          effects=dict(effects=[["regeneration", 4, 0]], cure=["nausea", "blindness", "darkness", "slowness", "weakness", "mining_fatigue", "hunger"])),
+    "ginger_tea": dict(name="Ginger Tea", cat="items", stack=16, drink=True,
+                       food=dict(nutrition=3, saturation_modifier=0.5, can_always_eat=True, using_converts_to="minecraft:glass_bottle"),
+                       effects=dict(effects=[["fire_resistance", 90, 0]])),
+    "pickled_sea_fennel": dict(name="Pickled Sea Fennel", cat="items", stack=16,
+                               food=dict(nutrition=4, saturation_modifier=0.6, can_always_eat=True, using_converts_to="minecraft:glass_bottle"),
+                               effects=dict(effects=[["water_breathing", 90, 0]])),
+    "cloudberry_tart": dict(name="Cloudberry Tart", cat="items", food=dict(nutrition=5, saturation_modifier=0.6),
+                            effects=dict(effects=[["haste", 60, 0]])),
+    "foragers_salad": dict(name="Forager's Salad", cat="items", stack=1,
+                           food=dict(nutrition=10, saturation_modifier=0.9, using_converts_to="minecraft:bowl"),
+                           effects=dict(effects=[["health_boost", 120, 0]])),
+    "ginger_snaps": dict(name="Ginger Snaps", cat="items", food=dict(nutrition=2, saturation_modifier=0.2)),
+    "copper_watering_can": dict(name="Copper Watering Can", cat="equipment", watering=True),
     "thyme_honey_tea": dict(name="Thyme Honey Tea", cat="items", stack=16, drink=True,
                             food=dict(nutrition=4, saturation_modifier=0.6, can_always_eat=True, using_converts_to="minecraft:glass_bottle"),
                             effects=dict(effects=[["regeneration", 10, 0]], cure=["poison"])),
@@ -98,10 +130,10 @@ def loot_table(entries):
     return {"pools": pools}
 
 def mi(texture, method="alpha_test"):
-    return {"*": {"texture": texture, "render_method": method, "ambient_occlusion": False, "face_dimming": False}}
+    return {"*": {"texture": texture, "render_method": method, "face_dimming": False}}
 
 def crop_block(cid, c):
-    soil = FARM_SOIL + WILD_SOIL  # seeds are only placeable on farmland; wild plants survive on soil
+    soil = FARM_SOIL + WILD_SOIL + c.get("extra_soil", [])  # wild plants survive on soil; seeds go on farmland
     perms = []
     for s, h in enumerate(c["heights"]):
         comp = {
@@ -116,7 +148,7 @@ def crop_block(cid, c):
             "description": {
                 "identifier": f"{NS}:{cid}",
                 "menu_category": {"category": "none", "is_hidden_in_commands": False},
-                "states": {f"{NS}:growth": [0, 1, 2, 3]},
+                "states": {f"{NS}:growth": {"values": {"min": 0, "max": 3}}},
             },
             "components": {
                 "minecraft:geometry": "minecraft:geometry.cross",
@@ -165,7 +197,7 @@ def mortar_block():
         "components": {
             "minecraft:geometry": "geometry.bramble_mortar",
             "minecraft:material_instances": {"*": {"texture": f"{NS}_mortar", "render_method": "opaque"}},
-            "minecraft:collision_box": {"origin": [-5, 0, -5], "size": [10, 6, 10]},
+            "minecraft:collision_box": [{"origin": [-5, 0, -5], "size": [10, 6, 10]}],
             "minecraft:selection_box": {"origin": [-5, 0, -5], "size": [10, 6, 10]},
             "minecraft:destructible_by_mining": {"seconds_to_destroy": 1.2},
             "minecraft:destructible_by_explosion": {"explosion_resistance": 6},
@@ -179,6 +211,12 @@ def item_json(iid, s):
     comps = {"minecraft:icon": f"{NS}_{iid}", "minecraft:display_name": {"value": f"item.{NS}:{iid}.name"}}
     if s.get("stack"):
         comps["minecraft:max_stack_size"] = s["stack"]
+    if s.get("place") and s.get("on"):
+        # scripted planting fallback (see DECISIONS.md); block_placer below stays the primary path
+        comps[f"{NS}:planter"] = {"block": f"{NS}:{s['place']}", "soil": s["on"]}
+    if s.get("watering"):
+        comps.update({"minecraft:max_stack_size": 1, "minecraft:durability": {"max_durability": 33},
+                      f"{NS}:watering_can": {"radius": 1}})
     if s.get("place"):
         bp = {"block": f"{NS}:{s['place']}"}
         if s.get("on"):
@@ -252,6 +290,15 @@ RECIPES = [
     shapeless("orange_dye_from_saffron", ["saffron_threads"], "minecraft:orange_dye"),
     shapeless("purple_dye_from_blackberries", [("blackberries", 2)], "minecraft:purple_dye"),
     shapeless("thyme_seeds_from_sprig", ["thyme_sprig"], "thyme_seeds"),
+    shapeless("chamomile_tea", ["minecraft:honey_bottle", ("chamomile_flowers", 2)], "chamomile_tea"),
+    shapeless("ginger_tea", ["minecraft:honey_bottle", "ginger_root"], "ginger_tea"),
+    shapeless("pickled_sea_fennel", ["minecraft:glass_bottle", ("sea_fennel", 2), "garlic_bulb"], "pickled_sea_fennel"),
+    shapeless("cloudberry_tart", [("cloudberries", 2), "minecraft:wheat", "minecraft:sugar"], "cloudberry_tart", 2),
+    shapeless("foragers_salad", ["minecraft:bowl", "sea_fennel", "thyme_sprig", "chamomile_flowers", "cloudberries", "garlic_bulb"], "foragers_salad"),
+    shapeless("ginger_snaps", [("minecraft:wheat", 2), "ginger_root", "minecraft:sugar"], "ginger_snaps", 8),
+    shapeless("white_dye_from_chamomile", [("chamomile_flowers", 2)], "minecraft:white_dye"),
+    shaped("copper_watering_can", ["#  ", "#B#", " # "], {"#": "minecraft:copper_ingot", "B": "minecraft:bucket"}, "copper_watering_can",
+           unlock=[{"item": "minecraft:copper_ingot"}]),
     shaped("iron_sickle", [" ##", "  #", " / "], {"#": "minecraft:iron_ingot", "/": "minecraft:stick"}, "iron_sickle",
            unlock=[{"item": "minecraft:iron_ingot"}]),
     shaped("mortar", ["# #", " # "], {"#": {"tag": "minecraft:stone_crafting_materials"}}, "mortar",
@@ -266,7 +313,7 @@ def patch_feature(fid, block, soil, size, spread):
         "description": {"identifier": f"{NS}:{fid}_single"},
         "places_block": {"name": f"{NS}:{block}", "states": {f"{NS}:growth": 3}} if block in CROPS else f"{NS}:{block}",
         "enforce_placement_rules": True, "enforce_survivability_rules": True,
-        "may_replace": ["minecraft:air"],
+        "may_replace": ["minecraft:air", "minecraft:snow_layer"],
         "may_attach_to": {"min_sides_must_attach": 1, "bottom": soil}}}
     scatter = {"format_version": "1.13.0", "minecraft:scatter_feature": {
         "description": {"identifier": f"{NS}:{fid}_patch"},
@@ -299,6 +346,10 @@ WORLDGEN = [
     ("wild_garlic", "wild_garlic", GRASSY, 9, 3, any_tag("roofed", "forest"), 9),
     ("wild_saffron", "saffron_crocus", ["minecraft:grass_block", "minecraft:coarse_dirt"], 6, 3, any_tag("savanna", "extreme_hills"), 9),
     ("wild_bramble", "bramble", GRASSY, 4, 2, any_tag("forest", "taiga", "plains"), 12),
+    ("wild_chamomile", "chamomile", ["minecraft:grass_block"], 8, 3, any_tag("flower_forest", "cherry_grove", "birch"), 7),
+    ("wild_ginger", "ginger", GRASSY, 5, 2, any_tag("jungle", "bamboo"), 7),
+    ("wild_cloudberry", "cloudberry", ["minecraft:grass_block", "minecraft:podzol", "minecraft:snow"], 6, 3, any_tag("frozen", "cold"), 8),
+    ("wild_sea_fennel", "sea_fennel", ["minecraft:sand", "minecraft:gravel"], 6, 3, any_tag("beach", "stone_beach"), 5),
     ("wild_chanterelle", "chanterelle", ["minecraft:grass_block", "minecraft:podzol", "minecraft:moss_block"], 6, 2, any_tag("taiga", "roofed", "forest"), 11),
 ]
 CAVE_SOIL = ["minecraft:stone", "minecraft:deepslate", "minecraft:tuff", "minecraft:moss_block", "minecraft:dirt",
@@ -342,6 +393,24 @@ bramble.entry.glowcap.name=Glowcap
 bramble.entry.glowcap.hint=Something faintly glows on the floors of deep caves, far from the sun.
 bramble.entry.glowcap.page=A pale cave mushroom that sheds a soft cyan light. It only spreads in total darkness, on stone, deepslate, tuff, moss or dirt, which makes it a living light for mines.
 bramble.entry.glowcap.uses=Glowcap Tonic (Night Vision), glowstone dust in the Mortar.
+bramble.entry.chamomile.name=Chamomile
+bramble.entry.chamomile.hint=Little white daisies with sunny centres crowd the brightest, most flowery woods.
+bramble.entry.chamomile.page=A soothing flower with feathery leaves. Plant the flowers themselves on farmland. Pick them by hand when they bloom and the plant keeps growing.
+bramble.entry.chamomile.uses=Chamomile Tea (soothes away Nausea, Blindness, Darkness, Slowness, Weakness, Mining Fatigue and Hunger), Forager's Salad, white dye.
+bramble.entry.ginger.name=Ginger
+bramble.entry.ginger.hint=Tall reedy stalks hide a spicy root, deep in steamy, overgrown country.
+bramble.entry.ginger.page=Ginger grows from its own knobbly root. Plant a root on farmland and wait for the tall leafy stalks: a mature plant gives back several roots.
+bramble.entry.ginger.uses=Ginger Tea (Fire Resistance), Ginger Snaps.
+bramble.entry.cloudberry.name=Cloudberry
+bramble.entry.cloudberry.hint=Amber berries glow like little lanterns where the ground is cold and the snow lingers.
+bramble.entry.cloudberry.page=A low plant of the frozen north. It flowers white, then ripens a single golden berry cluster. Pick it with an empty hand and it fruits again.
+bramble.entry.cloudberry.uses=Cloudberry Tart (Haste), Forager's Salad. Sweet enough to eat raw.
+bramble.entry.sea_fennel.name=Sea Fennel
+bramble.entry.sea_fennel.hint=A salty, fleshy herb clings to the sand and gravel where land meets the sea.
+bramble.entry.sea_fennel.page=Sea fennel is happy in sand and gravel as well as farmland, so it is easy to grow by the shore. Its yellow umbrellas mean it is ready to pick.
+bramble.entry.sea_fennel.uses=Pickled Sea Fennel (Water Breathing), Forager's Salad.
+bramble.can.empty=The watering can is empty. Use it while looking at water to fill it.
+bramble.can.filled=Watering can filled
 """.strip().splitlines()
 
 def build():

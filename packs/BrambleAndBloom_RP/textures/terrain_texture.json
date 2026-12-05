@@ -52,6 +52,54 @@
     "bramble_bramble_stage_3": {
       "textures": "textures/blocks/bramble/bramble_stage_3"
     },
+    "bramble_chamomile_stage_0": {
+      "textures": "textures/blocks/bramble/chamomile_stage_0"
+    },
+    "bramble_chamomile_stage_1": {
+      "textures": "textures/blocks/bramble/chamomile_stage_1"
+    },
+    "bramble_chamomile_stage_2": {
+      "textures": "textures/blocks/bramble/chamomile_stage_2"
+    },
+    "bramble_chamomile_stage_3": {
+      "textures": "textures/blocks/bramble/chamomile_stage_3"
+    },
+    "bramble_ginger_stage_0": {
+      "textures": "textures/blocks/bramble/ginger_stage_0"
+    },
+    "bramble_ginger_stage_1": {
+      "textures": "textures/blocks/bramble/ginger_stage_1"
+    },
+    "bramble_ginger_stage_2": {
+      "textures": "textures/blocks/bramble/ginger_stage_2"
+    },
+    "bramble_ginger_stage_3": {
+      "textures": "textures/blocks/bramble/ginger_stage_3"
+    },
+    "bramble_cloudberry_stage_0": {
+      "textures": "textures/blocks/bramble/cloudberry_stage_0"
+    },
+    "bramble_cloudberry_stage_1": {
+      "textures": "textures/blocks/bramble/cloudberry_stage_1"
+    },
+    "bramble_cloudberry_stage_2": {
+      "textures": "textures/blocks/bramble/cloudberry_stage_2"
+    },
+    "bramble_cloudberry_stage_3": {
+      "textures": "textures/blocks/bramble/cloudberry_stage_3"
+    },
+    "bramble_sea_fennel_stage_0": {
+      "textures": "textures/blocks/bramble/sea_fennel_stage_0"
+    },
+    "bramble_sea_fennel_stage_1": {
+      "textures": "textures/blocks/bramble/sea_fennel_stage_1"
+    },
+    "bramble_sea_fennel_stage_2": {
+      "textures": "textures/blocks/bramble/sea_fennel_stage_2"
+    },
+    "bramble_sea_fennel_stage_3": {
+      "textures": "textures/blocks/bramble/sea_fennel_stage_3"
+    },
     "bramble_chanterelle": {
       "textures": "textures/blocks/bramble/chanterelle"
     },

@@ -32,6 +32,17 @@ const MAT = {
   stew:   { hue: 30,  sat: 0.70, light: [0.25, 0.65] },
   bloom:  { hue: 78,  sat: 0.40, light: [0.36, 0.86] },
   butter: { hue: 50,  sat: 0.70, light: [0.58, 0.80] },
+  frond:  { hue: 100, sat: 0.50, light: [0.16, 0.60] },
+  ginger: { hue: 34,  sat: 0.45, light: [0.30, 0.78] },
+  reed:   { hue: 112, sat: 0.45, light: [0.14, 0.55] },
+  cloud:  { hue: 28,  sat: 0.90, light: [0.28, 0.70] },
+  fennel: { hue: 155, sat: 0.28, light: [0.18, 0.66] },
+  pale:   { hue: 52,  sat: 0.65, light: [0.30, 0.82] },
+  amber:  { hue: 30,  sat: 0.80, light: [0.20, 0.62] },
+  brine:  { hue: 95,  sat: 0.45, light: [0.18, 0.60] },
+  copper: { hue: 20,  sat: 0.60, light: [0.18, 0.68] },
+  patina: { hue: 168, sat: 0.40, light: [0.35, 0.65] },
+  snap:   { hue: 24,  sat: 0.60, light: [0.13, 0.48], shift: 12 },
   soil:   { hue: 25,  sat: 0.35, light: [0.10, 0.35] },
 };
 // legend string: "leaf:12345 wood:ABC" -> char -> {ramp, idx}

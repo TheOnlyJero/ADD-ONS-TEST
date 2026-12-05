@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:cloudberry_tart",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_cloudberry_tart",
+      "minecraft:display_name": {
+        "value": "item.bramble:cloudberry_tart.name"
+      },
+      "minecraft:food": {
+        "nutrition": 5,
+        "saturation_modifier": 0.6
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "bramble:food_effects": {
+        "effects": [
+          [
+            "haste",
+            60,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

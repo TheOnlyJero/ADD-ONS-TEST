@@ -1,0 +1,26 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:ginger_snaps",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_ginger_snaps",
+      "minecraft:display_name": {
+        "value": "item.bramble:ginger_snaps.name"
+      },
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation_modifier": 0.2
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      }
+    }
+  }
+}

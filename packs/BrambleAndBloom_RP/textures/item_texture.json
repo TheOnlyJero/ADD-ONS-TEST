@@ -26,6 +26,39 @@
     "bramble_glowcap": {
       "textures": "textures/blocks/bramble/glowcap"
     },
+    "bramble_chamomile_flowers": {
+      "textures": "textures/items/bramble/chamomile_flowers"
+    },
+    "bramble_ginger_root": {
+      "textures": "textures/items/bramble/ginger_root"
+    },
+    "bramble_cloudberries": {
+      "textures": "textures/items/bramble/cloudberries"
+    },
+    "bramble_sea_fennel": {
+      "textures": "textures/items/bramble/sea_fennel"
+    },
+    "bramble_chamomile_tea": {
+      "textures": "textures/items/bramble/chamomile_tea"
+    },
+    "bramble_ginger_tea": {
+      "textures": "textures/items/bramble/ginger_tea"
+    },
+    "bramble_pickled_sea_fennel": {
+      "textures": "textures/items/bramble/pickled_sea_fennel"
+    },
+    "bramble_cloudberry_tart": {
+      "textures": "textures/items/bramble/cloudberry_tart"
+    },
+    "bramble_foragers_salad": {
+      "textures": "textures/items/bramble/foragers_salad"
+    },
+    "bramble_ginger_snaps": {
+      "textures": "textures/items/bramble/ginger_snaps"
+    },
+    "bramble_copper_watering_can": {
+      "textures": "textures/items/bramble/copper_watering_can"
+    },
     "bramble_thyme_honey_tea": {
       "textures": "textures/items/bramble/thyme_honey_tea"
     },

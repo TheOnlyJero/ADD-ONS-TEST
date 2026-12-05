@@ -12,6 +12,18 @@
   "bramble:bramble": {
     "sound": "sweet_berry_bush"
   },
+  "bramble:chamomile": {
+    "sound": "grass"
+  },
+  "bramble:ginger": {
+    "sound": "grass"
+  },
+  "bramble:cloudberry": {
+    "sound": "sweet_berry_bush"
+  },
+  "bramble:sea_fennel": {
+    "sound": "grass"
+  },
   "bramble:chanterelle": {
     "sound": "grass"
   },

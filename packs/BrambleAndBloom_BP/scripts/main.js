@@ -3,6 +3,8 @@
 import {
   system,
   world,
+  BlockPermutation,
+  Direction,
   EquipmentSlot,
   GameMode,
   ItemStack,
@@ -98,6 +100,10 @@ const HAND_HARVEST = {
   "bramble:wild_garlic": { drops: [["bramble:garlic_bulb", 1, 3]], resetTo: 1 },
   "bramble:saffron_crocus": { drops: [["bramble:saffron_threads", 1, 2]], resetTo: 1 },
   "bramble:bramble": { drops: [["bramble:blackberries", 2, 3]], resetTo: 2 },
+  "bramble:chamomile": { drops: [["bramble:chamomile_flowers", 2, 3]], resetTo: 1 },
+  "bramble:ginger": { drops: [["bramble:ginger_root", 1, 2]], resetTo: 1 },
+  "bramble:cloudberry": { drops: [["bramble:cloudberries", 2, 3]], resetTo: 2 },
+  "bramble:sea_fennel": { drops: [["bramble:sea_fennel", 2, 3]], resetTo: 1 },
 };
 
 /**
@@ -237,6 +243,8 @@ const MORTAR_RECIPES = {
   "bramble:chanterelle": ["minecraft:yellow_dye", 2],
   "bramble:glowcap": ["minecraft:glowstone_dust", 2],
   "bramble:thyme_sprig": ["minecraft:green_dye", 1],
+  "bramble:chamomile_flowers": ["minecraft:white_dye", 2],
+  "bramble:cloudberries": ["minecraft:orange_dye", 1],
   "minecraft:bone": ["minecraft:bone_meal", 4],
 };
 
@@ -309,6 +317,86 @@ const AlmanacComponent = {
   },
 };
 
+/**
+ * Seeds, bulbs, roots and berries: plant the crop on the top face of a valid soil block.
+ * Runs alongside minecraft:block_placer; whichever acts first wins, the other finds the spot taken.
+ * @type {import("@minecraft/server").ItemCustomComponent}
+ */
+const PlanterComponent = {
+  onUseOn(e, { params }) {
+    const p = /** @type {{ block?: string, soil?: string[] }} */ (params ?? {});
+    const player = e.source;
+    if (player.typeId !== "minecraft:player" || !p.block) return;
+    if (e.blockFace !== Direction.Up || !(p.soil ?? []).includes(e.block.typeId)) return;
+    const above = e.block.above();
+    if (!above || !above.isAir) return;
+    above.setPermutation(BlockPermutation.resolve(p.block, { [GROWTH]: 0 }));
+    consumeMainhand(/** @type {import("@minecraft/server").Player} */ (player));
+    e.block.dimension.playSound("dig.grass", center(above.location), { volume: 0.7, pitch: 1.1 });
+  },
+};
+
+/**
+ * Copper watering can. Durability is the water gauge: full = 0 damage, empty = max - 1 (it never breaks).
+ * Use on crops/farmland to water a 3x3 patch; use while looking at water to refill.
+ * @type {import("@minecraft/server").ItemCustomComponent}
+ */
+const WateringCanComponent = {
+  onUse(e) {
+    const player = e.source;
+    if (player.typeId !== "minecraft:player") return;
+    const hit = player.getBlockFromViewDirection({ includeLiquidBlocks: true, includePassableBlocks: false, maxDistance: 6 });
+    const id = hit?.block.typeId;
+    if (id !== "minecraft:water" && id !== "minecraft:flowing_water") return;
+    const pl = /** @type {import("@minecraft/server").Player} */ (player);
+    const slot = pl.getComponent("minecraft:equippable")?.getEquipmentSlot(EquipmentSlot.Mainhand);
+    const item = slot?.getItem();
+    const dur = item?.getComponent("minecraft:durability");
+    if (!slot || !item || !dur || dur.damage === 0) return;
+    dur.damage = 0;
+    slot.setItem(item);
+    pl.playSound("bucket.fill_water");
+    pl.onScreenDisplay.setActionBar({ translate: "bramble.can.filled" });
+  },
+  onUseOn(e, { params }) {
+    const player = /** @type {import("@minecraft/server").Player} */ (e.source);
+    if (player.typeId !== "minecraft:player") return;
+    const slot = player.getComponent("minecraft:equippable")?.getEquipmentSlot(EquipmentSlot.Mainhand);
+    const item = slot?.getItem();
+    const dur = item?.getComponent("minecraft:durability");
+    if (!slot || !item || !dur) return;
+    if (dur.damage >= dur.maxDurability - 1) {
+      player.onScreenDisplay.setActionBar({ translate: "bramble.can.empty" });
+      return;
+    }
+    const r = /** @type {{ radius?: number }} */ (params ?? {}).radius ?? 1;
+    let origin = e.block;
+    if (origin.typeId === "minecraft:farmland") origin = origin.above() ?? origin;
+    let watered = 0;
+    for (let x = -r; x <= r; x++)
+      for (let z = -r; z <= r; z++) {
+        const b = origin.offset({ x, y: 0, z });
+        if (!b) continue;
+        const soil = b.typeId === "minecraft:farmland" ? b : b.below();
+        if (soil?.typeId === "minecraft:farmland") {
+          soil.setPermutation(soil.permutation.withState(/** @type {any} */ ("moisturized_amount"), 7));
+          watered++;
+        }
+        if (cropInfo(b)) {
+          watered++;
+          if (chance(0.3)) growCrop(b, 1);
+          sparkle(b, "minecraft:water_splash_particle");
+        }
+      }
+    if (!watered) return;
+    if (!isCreative(player)) {
+      dur.damage += 1;
+      slot.setItem(item);
+    }
+    e.block.dimension.playSound("bucket.empty_water", center(origin.location), { volume: 0.5, pitch: 1.4 });
+  },
+};
+
 /* The sickle is registered as a component (so the JSON component resolves); its work happens in the
  * playerBreakBlock listener below, because breaking blocks is not an item custom component event. */
 /** @type {import("@minecraft/server").ItemCustomComponent} */
@@ -322,6 +410,8 @@ system.beforeEvents.startup.subscribe((ev) => {
   ev.itemComponentRegistry.registerCustomComponent("bramble:bloom_meal", BloomMealComponent);
   ev.itemComponentRegistry.registerCustomComponent("bramble:almanac", AlmanacComponent);
   ev.itemComponentRegistry.registerCustomComponent("bramble:sickle", SickleComponent);
+  ev.itemComponentRegistry.registerCustomComponent("bramble:planter", PlanterComponent);
+  ev.itemComponentRegistry.registerCustomComponent("bramble:watering_can", WateringCanComponent);
 });
 
 /* ------------------------------------------------------------------------------------------------
@@ -395,6 +485,10 @@ const DISCOVERIES = [
   { key: "bramble", items: ["bramble:blackberries"], blocks: ["bramble:bramble"], icon: "textures/items/bramble/blackberries" },
   { key: "chanterelle", items: ["bramble:chanterelle"], blocks: ["bramble:chanterelle"], icon: "textures/blocks/bramble/chanterelle" },
   { key: "glowcap", items: ["bramble:glowcap"], blocks: ["bramble:glowcap"], icon: "textures/blocks/bramble/glowcap" },
+  { key: "chamomile", items: ["bramble:chamomile_flowers"], blocks: ["bramble:chamomile"], icon: "textures/items/bramble/chamomile_flowers" },
+  { key: "ginger", items: ["bramble:ginger_root"], blocks: ["bramble:ginger"], icon: "textures/items/bramble/ginger_root" },
+  { key: "cloudberry", items: ["bramble:cloudberries"], blocks: ["bramble:cloudberry"], icon: "textures/items/bramble/cloudberries" },
+  { key: "sea_fennel", items: ["bramble:sea_fennel"], blocks: ["bramble:sea_fennel"], icon: "textures/items/bramble/sea_fennel" },
 ];
 const FOUND_PROP = "bramble:p_found";
 const DONE_PROP = "bramble:p_complete";

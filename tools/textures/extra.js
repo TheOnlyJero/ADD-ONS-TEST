@@ -45,7 +45,7 @@ sprites.mortar = mortar();
 module.exports = { sprites, packIcon };
 function exportAll(rp, bp) {
   const fs = require("fs"), path = require("path");
-  const crops = /^(thyme|wild_garlic|saffron_crocus|bramble)_stage_|^(chanterelle|glowcap|mortar)$/;
+  const crops = /^(thyme|wild_garlic|saffron_crocus|bramble|chamomile|ginger|cloudberry|sea_fennel)_stage_|^(chanterelle|glowcap|mortar)$/;
   for (const [k, b] of Object.entries(sprites)) {
     const dir = path.join(rp, "textures", crops.test(k) ? "blocks/bramble" : "items/bramble");
     fs.mkdirSync(dir, { recursive: true }); P.save(b, path.join(dir, k + ".png"));

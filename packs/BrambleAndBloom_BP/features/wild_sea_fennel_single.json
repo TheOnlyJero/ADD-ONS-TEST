@@ -1,0 +1,27 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:single_block_feature": {
+    "description": {
+      "identifier": "bramble:wild_sea_fennel_single"
+    },
+    "places_block": {
+      "name": "bramble:sea_fennel",
+      "states": {
+        "bramble:growth": 3
+      }
+    },
+    "enforce_placement_rules": true,
+    "enforce_survivability_rules": true,
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:snow_layer"
+    ],
+    "may_attach_to": {
+      "min_sides_must_attach": 1,
+      "bottom": [
+        "minecraft:sand",
+        "minecraft:gravel"
+      ]
+    }
+  }
+}

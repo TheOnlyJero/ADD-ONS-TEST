@@ -1,0 +1,47 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:chamomile_tea",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_chamomile_tea",
+      "minecraft:display_name": {
+        "value": "item.bramble:chamomile_tea.name"
+      },
+      "minecraft:max_stack_size": 16,
+      "minecraft:food": {
+        "nutrition": 3,
+        "saturation_modifier": 0.5,
+        "can_always_eat": true,
+        "using_converts_to": "minecraft:glass_bottle"
+      },
+      "minecraft:use_animation": "drink",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "bramble:food_effects": {
+        "effects": [
+          [
+            "regeneration",
+            4,
+            0
+          ]
+        ],
+        "cure": [
+          "nausea",
+          "blindness",
+          "darkness",
+          "slowness",
+          "weakness",
+          "mining_fatigue",
+          "hunger"
+        ]
+      }
+    }
+  }
+}

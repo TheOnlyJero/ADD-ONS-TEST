@@ -253,6 +253,137 @@ function loaf(name, chars, flecks, axisAng, len, rad) {
   c.line(3, 6, 6, 4, "y"); c.line(8, 9, 11, 7, "y"); // gilt bands
   T.foragers_almanac = { kind: "item", outline: "leather", legend: "leather:12345 paper:abc gold:xyz", grid: c.rows() };
 }
+/* ================= Expansion (v1.1): chamomile, ginger, cloudberry, sea fennel ================= */
+function chamomileCrop(stage) {
+  const c = new C(14, H), rnd = P.rng(201 + stage);
+  const hgt = [3, 6, 9, 11][stage], n = [2, 3, 5, 5][stage];
+  const tips = [];
+  for (let i = 0; i < n; i++) {
+    const u = n === 1 ? 0 : i / (n - 1) - 0.5, bx = 7 + u * 3, tx = 7 + u * 10 + (rnd() - 0.5) * 2;
+    const ty = H - 1 - hgt * (1 - Math.abs(u) * 0.3) + rnd() * 1.5;
+    c.line(bx, H - 1, tx, ty, "A"); tips.push([Math.round(tx), Math.round(ty)]);
+  }
+  // feathery fronds: short 1px side twigs off the lower stems
+  for (let y = H - 2; y > H - 1 - hgt * 0.7; y--) for (let x = 0; x < 14; x++) if (c.get(x, y) === "A" && rnd() < 0.5) { const d = rnd() < 0.5 ? -1 : 1; c.set(x + d, y - 1, band(0.4 + (H - y) / 16, "2345", x, y), false); c.set(x + 2 * d, y - 2, "4", false); }
+  for (const [x, y] of tips) {
+    if (stage === 3) { c.set(x, y, "y"); c.set(x - 1, y, "e"); c.set(x + 1, y, "f"); c.set(x, y - 1, "f"); c.set(x, y + 1, "d"); c.set(x - 1, y - 1, "e", false); }
+    else if (stage === 2) c.set(x, y, "3");
+  }
+  return { kind: "crop", outline: "frond", legend: "frond:12345 stem:A white:def gold:y", grid: c.rows() };
+}
+function gingerCrop(stage) {
+  const c = new C(14, H);
+  const stalks = [[[7, 3]], [[6, 6], [9, 5]], [[4, 9], [7, 11], [10, 9]], [[3, 11], [7, 13], [11, 11]]][stage];
+  for (const [tx, h] of stalks) {
+    const bx = 7 + (tx - 7) * 0.3, top = H - 1 - h;
+    c.line(bx, H - 1, tx, top, "A");
+    for (let y = H - 3; y > top; y -= 2) { // lance leaves alternating, pointing up and out
+      const t = (H - 1 - y) / h, x = Math.round(bx + (tx - bx) * t), d = ((y >> 1) % 2) ? -1 : 1;
+      c.line(x + d, y, x + d * 3, y - 2, band(0.3 + t * 0.6 + (d < 0 ? 0.15 : 0), "1234", x, y), false);
+    }
+  }
+  if (stage === 3) c.paste(["..bcb..", ".abccba"], 4, H - 2); // rhizome knob showing at the soil line
+  return { kind: "crop", outline: "reed", legend: "reed:1234 stem:A ginger:abc", grid: c.rows() };
+}
+function cloudberryCrop(stage) {
+  const c = new C(14, H);
+  const leaves = [[[7, 13, 1.6]], [[5, 12, 2], [9, 12, 2]], [[4, 11, 2.4], [10, 11, 2.4], [7, 10, 2.2]], [[4, 11, 2.4], [10, 11, 2.4], [7, 10, 2.2]]][stage];
+  for (const [lx, ly, r] of leaves) {
+    c.line(7, H - 1, lx, ly + 1, "A");
+    fill(c, (x, y) => Math.hypot(x + 0.5 - lx - 0.5, (y + 0.5 - ly - 0.5) * 1.3) < r, "12345", (x, y) => 0.75 - (x - lx + y - ly) / (r * 4) - (Math.hypot(x - lx, y - ly) < 0.8 ? 0.2 : 0));
+    c.set(lx, ly, "2"); // leaf centre vein point
+  }
+  if (stage === 2) c.paste([".f.", "fyf", ".f."], 6, 6);
+  if (stage === 3) { c.line(7, 12, 7, 8, "A"); c.paste([".lm.", "klml", "jklk", ".jk."], 5, 4); }
+  return { kind: "crop", outline: "leaf", legend: "leaf:12345 stem:A white:f gold:y cloud:jklm", grid: c.rows() };
+}
+function fennelCrop(stage) {
+  const c = new C(14, H);
+  const n = [3, 5, 8, 8][stage], R = [3, 5, 7, 7.5][stage];
+  for (let i = 0; i < n; i++) { // fleshy blue-green leaves radiating from the crown, 2px thick
+    const a = Math.PI * (0.12 + 0.76 * (n === 1 ? 0.5 : i / (n - 1)));
+    const ex = 7 - Math.cos(a) * R * 0.95, ey = H - 1 - Math.sin(a) * R;
+    c.line(7, H - 1, ex, ey, (x, y) => band(0.35 + (H - 1 - y) / (R * 1.6), "1234", x, y));
+    c.line(7 + (i < n / 2 ? -1 : 1), H - 1, ex + (i < n / 2 ? -1 : 1), ey, (x, y) => band(0.2 + (H - 1 - y) / (R * 2), "1234", x, y), false);
+  }
+  if (stage === 3) { c.line(7, H - 1, 7, 3, "A"); c.paste([".yzy.", "yzyzy", ".y.y."], 5, 1); c.paste(["yz", ".y"], 2, 5); c.paste(["zy", "y."], 10, 4); }
+  return { kind: "crop", outline: "fennel", legend: "fennel:1234 stem:A gold:yz", grid: c.rows() };
+}
+for (let s = 0; s < 4; s++) { T[`chamomile_stage_${s}`] = chamomileCrop(s); T[`ginger_stage_${s}`] = gingerCrop(s); T[`cloudberry_stage_${s}`] = cloudberryCrop(s); T[`sea_fennel_stage_${s}`] = fennelCrop(s); }
+
+T.chamomile_flowers = { kind: "item", outline: "frond", legend: "frond:1234 white:def gold:yz", grid: [
+"..............", "...ef.........", "..efzf...ef...", "..dyzd..efzf..", "...dd...dyzd..", "....2....dd...", "....2.ef..3...",
+"....3efzf.3...", "....3dyzd3....", ".....2dd3.....", ".....2.3......", "......32......", "......3.......", ".....2........"] };
+T.ginger_root = { kind: "item", outline: "ginger", legend: "ginger:abcde cloud:k", grid: [
+"..............", "..............", "........k.....", ".......dck....", "...k...cdb....", "..kdc..ccb....", "...cdc.cdb....",
+"....cdddcbb...", "...cdeddccb...", "..cddddcccbb..", "..bcccccbbba..", "...bbcbbaab...", "....aa..aa....", ".............."] };
+{ const c = new C(14, 14); const berry = [".lm.", "lmml", "klml", ".kk."];
+  c.line(7, 3, 5, 6, "A"); c.line(7, 3, 9, 6, "A");
+  c.paste(["...34..", "..2343.", ".1233..", "..A...."], 5, 0);
+  c.paste(berry, 2, 6); c.paste(berry, 8, 6); c.paste([".lm.", "lmml", "klml", ".kk."], 5, 9);
+  T.cloudberries = { kind: "item", outline: "cloud", legend: "cloud:klm leaf:1234 stem:A", grid: c.rows() }; }
+T.sea_fennel = { kind: "item", outline: "fennel", legend: "fennel:12345 stem:A", grid: [
+"..............", ".........45...", "...45...44....", "....44.33..54.", ".....3.3..44..", "..54..33.33...", "...443.A33....",
+".....33A......", "..5433.A.45...", "....33A.44....", ".......A3.....", "......A.......", ".....A........", "....A........."] };
+T.chamomile_tea = bottle("pale");
+T.ginger_tea = bottle("amber");
+function jar(liquid, lid, bits) {
+  const c = new C(14, 14);
+  for (let y = 4; y < 14; y++) for (let x = 2; x < 12; x++) {
+    if ((y === 13 || y === 4) && (x === 2 || x === 11)) continue;
+    if (x === 2 || x === 11 || y === 13) c.set(x, y, x === 2 ? "h" : "g");
+    else c.set(x, y, band(P.clamp(0.8 - (x - 3) / 9 - (y - 6) / 18), "12345", x, y));
+  }
+  c.paste(["i", "i", "i"], 3, 6);
+  c.paste(["..AABBAA..", ".ABBBBBBA.", ".AAAAAAAA."], 2, 1);
+  if (bits) bits(c);
+  return { kind: "item", outline: "glass", legend: `glass:fghi ${liquid}:12345 wood:AB fennel:xy`, grid: c.rows() };
+}
+T.pickled_sea_fennel = jar("brine", "wood", (c) => { for (const [x, y] of [[5, 7], [6, 8], [8, 6], [7, 9], [9, 10], [5, 11], [8, 11]]) c.set(x, y, P.hash(x, y) < 0.5 ? "x" : "y"); });
+{ // cloudberry tart: round crust, glossy orange berries on top
+  const c = new C(14, 14);
+  for (let y = 0; y < 14; y++) for (let x = 0; x < 14; x++) {
+    const ex = (x + 0.5 - 7) / 6.4, ey = (y + 0.5 - 8) / 4.2, r = ex * ex + ey * ey;
+    if (r <= 1) c.set(x, y, r > 0.55 ? band(0.75 - ex * 0.3 - ey * 0.35, "ABCDE", x, y) : band(0.65 - ex * 0.2 - ey * 0.3, "pq", x, y));
+    if (y > 8 && y <= 11 && Math.abs(x + 0.5 - 7) < 6.4 * Math.sqrt(Math.max(0, 1 - ((y - 3 + 0.5 - 8) / 4.2) ** 2)) && r > 1) c.set(x, y, band(0.4 - ex * 0.3, "ABCD", x, y));
+  }
+  for (const [x, y] of [[4, 6], [7, 5], [9, 7], [6, 8], [8, 9]]) { c.set(x, y, "l"); c.set(x + 1, y, "k"); c.set(x, y - 1, "m"); }
+  T.cloudberry_tart = { kind: "item", outline: "crust", legend: "crust:ABCDE cream:pq cloud:klm", grid: c.rows() }; }
+{ // forager's salad: wooden bowl heaped with greens, berries and petals
+  const c = new C(14, 14), cx = 6.5, cy = 7.5;
+  for (let y = 0; y < 14; y++) for (let x = 0; x < 14; x++) {
+    const ex = (x + 0.5 - (cx + 0.5)) / 6.5, ey = (y + 0.5 - (cy + 0.5)) / 2.6;
+    const body = y > cy && (ex * ex + ((y + 0.5 - (cy + 0.5)) / 5.6) ** 2) <= 1 && y < 13;
+    if (body) c.set(x, y, band(0.5 - ex * 0.45 - (y - 8) / 14, "ABCDE", x, y));
+    const heap = (x + 0.5 - 7) ** 2 / 36 + (y + 0.5 - 6.5) ** 2 / 9 <= 1 && y <= 8;
+    if (heap) c.set(x, y, band(0.75 - (x - 2) / 16 - (y - 3) / 10 + (P.hash(x, y, 4) - 0.5) * 0.5, "1234", x, y));
+  }
+  for (const [x, y, k] of [[4, 5, "m"], [8, 4, "f"], [9, 6, "k"], [6, 7, "y"], [3, 7, "f"], [10, 7, "m"], [7, 3, "y"]]) c.set(x, y, k);
+  T.foragers_salad = { kind: "item", outline: "wood", legend: "wood:ABCDE leaf:1234 berry:m cloud:k white:f gold:y", grid: c.rows() }; }
+{ // ginger snaps: two round cookies, the front one overlapping, crackled tops
+  const c = new C(14, 14);
+  const cookie = (cx, cy, r) => fill(c, (x, y) => Math.hypot(x + 0.5 - cx, (y + 0.5 - cy) * 1.15) <= r, "abcde", (x, y) => 0.72 - (x - cx) / (r * 3) - (y - cy) / (r * 2.4));
+  cookie(8.5, 5.5, 4.6); cookie(5.5, 9, 4.8);
+  for (let y = 0; y < 14; y++) for (let x = 0; x < 14; x++) { const d = Math.hypot(x + 0.5 - 5.5, (y + 0.5 - 9) * 1.15); if (d > 4.0 && d <= 4.8 && Math.hypot(x + 0.5 - 8.5, (y + 0.5 - 5.5) * 1.15) <= 4.6) c.set(x, y, "a"); } // rim separates the front cookie
+  for (const [x0, y0, x1, y1] of [[4, 8, 6, 9], [6, 10, 7, 12], [3, 10, 4, 11], [8, 4, 10, 5], [9, 6, 10, 7]]) c.line(x0, y0, x1, y1, "b");
+  for (const [x, y] of [[4, 7], [7, 3], [3, 9]]) c.set(x, y, "e");
+  T.ginger_snaps = { kind: "item", outline: "snap", legend: "snap:abcde", grid: c.rows() }; }
+T.copper_watering_can = { kind: "item", outline: "copper", legend: "copper:abcdef patina:xy", grid: [
+"............ee",
+"...dddd....ede",
+"..d....d..edc.",
+"..c....c.ddc..",
+"..cddddddcb...",
+".cdeffeeddcb..",
+".cdefeeedcbb..",
+".cdeeedddcb...",
+".cdeexdddcb...",
+".cddyxddccb...",
+".ccdddccccb...",
+".bccccccbba...",
+"..bbbbbbaa....",
+".............."] };
+
 module.exports = T;
 if (require.main === module) {
   const out = {}; for (const k in T) out[k] = render({ name: k, ...T[k] });

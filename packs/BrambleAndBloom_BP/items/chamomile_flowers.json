@@ -1,0 +1,33 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:chamomile_flowers",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.crop"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_chamomile_flowers",
+      "minecraft:display_name": {
+        "value": "item.bramble:chamomile_flowers.name"
+      },
+      "bramble:planter": {
+        "block": "bramble:chamomile",
+        "soil": [
+          "minecraft:farmland"
+        ]
+      },
+      "minecraft:block_placer": {
+        "block": "bramble:chamomile",
+        "use_on": [
+          "minecraft:farmland"
+        ]
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      }
+    }
+  }
+}

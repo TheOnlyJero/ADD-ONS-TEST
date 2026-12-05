@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "bramble:pickled_sea_fennel"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "bramble:sea_fennel"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:glass_bottle"
+      },
+      {
+        "item": "bramble:sea_fennel",
+        "count": 2
+      },
+      {
+        "item": "bramble:garlic_bulb"
+      }
+    ],
+    "result": {
+      "item": "bramble:pickled_sea_fennel",
+      "count": 1
+    }
+  }
+}
