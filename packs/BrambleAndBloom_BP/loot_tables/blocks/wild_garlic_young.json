@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "bramble:garlic_bulb",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

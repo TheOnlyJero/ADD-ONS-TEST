@@ -1,0 +1,36 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:garlic_bulb",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.crop"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_garlic_bulb",
+      "minecraft:display_name": {
+        "value": "item.bramble:garlic_bulb.name"
+      },
+      "minecraft:block_placer": {
+        "block": "bramble:wild_garlic",
+        "use_on": [
+          "minecraft:farmland"
+        ]
+      },
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation_modifier": 0.6
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      }
+    }
+  }
+}

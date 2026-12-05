@@ -1,0 +1,101 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:block": {
+    "description": {
+      "identifier": "bramble:glowcap",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.mushroom"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "bramble_glowcap",
+          "render_method": "alpha_test",
+          "ambient_occlusion": false,
+          "face_dimming": false
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -5,
+          0,
+          -5
+        ],
+        "size": [
+          10,
+          13,
+          10
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:map_color": "#4fd6c8",
+      "minecraft:flower_pottable": {},
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:stone",
+              "minecraft:deepslate",
+              "minecraft:tuff",
+              "minecraft:moss_block",
+              "minecraft:dirt",
+              "minecraft:andesite",
+              "minecraft:diorite",
+              "minecraft:granite",
+              "minecraft:calcite",
+              "minecraft:cobbled_deepslate",
+              "minecraft:mycelium",
+              "minecraft:podzol",
+              "minecraft:mossy_cobblestone",
+              "minecraft:cobblestone"
+            ]
+          }
+        ]
+      },
+      "minecraft:liquid_detection": {
+        "detection_rules": [
+          {
+            "liquid_type": "water",
+            "can_contain_liquid": false,
+            "on_liquid_touches": "popped"
+          }
+        ]
+      },
+      "bramble:spreading_fungus": {
+        "mode": "dark",
+        "chance": 0.08,
+        "max_nearby": 6,
+        "soil": [
+          "minecraft:stone",
+          "minecraft:deepslate",
+          "minecraft:tuff",
+          "minecraft:moss_block",
+          "minecraft:dirt",
+          "minecraft:andesite",
+          "minecraft:diorite",
+          "minecraft:granite",
+          "minecraft:calcite",
+          "minecraft:cobbled_deepslate",
+          "minecraft:mycelium",
+          "minecraft:podzol",
+          "minecraft:mossy_cobblestone",
+          "minecraft:cobblestone"
+        ]
+      },
+      "minecraft:light_emission": 6
+    }
+  }
+}

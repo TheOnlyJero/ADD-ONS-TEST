@@ -1,0 +1,195 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.bramble_mortar",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "bowl",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5,
+                0,
+                -5
+              ],
+              "size": [
+                10,
+                6,
+                10
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    10,
+                    6
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    6,
+                    0
+                  ],
+                  "uv_size": [
+                    10,
+                    6
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    3,
+                    0
+                  ],
+                  "uv_size": [
+                    10,
+                    6
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    1,
+                    0
+                  ],
+                  "uv_size": [
+                    10,
+                    6
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    6
+                  ],
+                  "uv_size": [
+                    10,
+                    10
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    6
+                  ],
+                  "uv_size": [
+                    10,
+                    10
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "pestle",
+          "parent": "bowl",
+          "pivot": [
+            0,
+            4,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            -22
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                4,
+                -1
+              ],
+              "size": [
+                2,
+                8,
+                2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    10,
+                    6
+                  ],
+                  "uv_size": [
+                    2,
+                    8
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    12,
+                    6
+                  ],
+                  "uv_size": [
+                    2,
+                    8
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    11,
+                    6
+                  ],
+                  "uv_size": [
+                    2,
+                    8
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    13,
+                    6
+                  ],
+                  "uv_size": [
+                    2,
+                    8
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    10,
+                    6
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    12,
+                    14
+                  ],
+                  "uv_size": [
+                    2,
+                    2
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

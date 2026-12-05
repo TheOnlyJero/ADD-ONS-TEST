@@ -1,0 +1,26 @@
+{
+  "format_version": "1.13.0",
+  "minecraft:scatter_feature": {
+    "description": {
+      "identifier": "bramble:wild_saffron_patch"
+    },
+    "places_feature": "bramble:wild_saffron_single",
+    "iterations": 6,
+    "project_input_to_floor": true,
+    "x": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    },
+    "y": 0,
+    "z": {
+      "distribution": "gaussian",
+      "extent": [
+        -3,
+        3
+      ]
+    }
+  }
+}

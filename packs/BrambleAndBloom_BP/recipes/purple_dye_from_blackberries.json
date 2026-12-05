@@ -1,0 +1,26 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "bramble:purple_dye_from_blackberries"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "bramble:blackberries"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "bramble:blackberries",
+        "count": 2
+      }
+    ],
+    "result": {
+      "item": "minecraft:purple_dye",
+      "count": 1
+    }
+  }
+}

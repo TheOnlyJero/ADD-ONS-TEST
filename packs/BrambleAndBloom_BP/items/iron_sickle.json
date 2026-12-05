@@ -1,0 +1,46 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:iron_sickle",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.hoe"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_iron_sickle",
+      "minecraft:display_name": {
+        "value": "item.bramble:iron_sickle.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 3,
+      "minecraft:durability": {
+        "max_durability": 250
+      },
+      "minecraft:enchantable": {
+        "slot": "hoe",
+        "value": 14
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "minecraft:iron_ingot"
+            ],
+            "repair_amount": "context.other->query.remaining_durability + 0.05 * context.other->query.max_durability"
+          }
+        ]
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_tool"
+        ]
+      },
+      "bramble:sickle": {
+        "radius": 1
+      }
+    }
+  }
+}

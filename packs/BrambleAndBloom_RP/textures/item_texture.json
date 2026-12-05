@@ -1,0 +1,60 @@
+{
+  "resource_pack_name": "bramble_and_bloom",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "bramble_thyme_sprig": {
+      "textures": "textures/items/bramble/thyme_sprig"
+    },
+    "bramble_thyme_seeds": {
+      "textures": "textures/items/bramble/thyme_seeds"
+    },
+    "bramble_garlic_bulb": {
+      "textures": "textures/items/bramble/garlic_bulb"
+    },
+    "bramble_saffron_corm": {
+      "textures": "textures/items/bramble/saffron_corm"
+    },
+    "bramble_saffron_threads": {
+      "textures": "textures/items/bramble/saffron_threads"
+    },
+    "bramble_blackberries": {
+      "textures": "textures/items/bramble/blackberries"
+    },
+    "bramble_chanterelle": {
+      "textures": "textures/blocks/bramble/chanterelle"
+    },
+    "bramble_glowcap": {
+      "textures": "textures/blocks/bramble/glowcap"
+    },
+    "bramble_thyme_honey_tea": {
+      "textures": "textures/items/bramble/thyme_honey_tea"
+    },
+    "bramble_glowcap_tonic": {
+      "textures": "textures/items/bramble/glowcap_tonic"
+    },
+    "bramble_blackberry_jam": {
+      "textures": "textures/items/bramble/blackberry_jam"
+    },
+    "bramble_chanterelle_stew": {
+      "textures": "textures/items/bramble/chanterelle_stew"
+    },
+    "bramble_garlic_bread": {
+      "textures": "textures/items/bramble/garlic_bread"
+    },
+    "bramble_herb_roasted_potato": {
+      "textures": "textures/items/bramble/herb_roasted_potato"
+    },
+    "bramble_bramble_pie": {
+      "textures": "textures/items/bramble/bramble_pie"
+    },
+    "bramble_bloom_meal": {
+      "textures": "textures/items/bramble/bloom_meal"
+    },
+    "bramble_iron_sickle": {
+      "textures": "textures/items/bramble/iron_sickle"
+    },
+    "bramble_foragers_almanac": {
+      "textures": "textures/items/bramble/foragers_almanac"
+    }
+  }
+}

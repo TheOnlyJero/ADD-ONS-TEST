@@ -1,0 +1,43 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:blackberries",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.crop"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_blackberries",
+      "minecraft:display_name": {
+        "value": "item.bramble:blackberries.name"
+      },
+      "minecraft:block_placer": {
+        "block": "bramble:bramble",
+        "use_on": [
+          "minecraft:farmland",
+          "minecraft:grass_block",
+          "minecraft:dirt",
+          "minecraft:coarse_dirt",
+          "minecraft:podzol",
+          "minecraft:rooted_dirt",
+          "minecraft:moss_block",
+          "minecraft:mycelium"
+        ]
+      },
+      "minecraft:food": {
+        "nutrition": 2,
+        "saturation_modifier": 0.4
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      }
+    }
+  }
+}

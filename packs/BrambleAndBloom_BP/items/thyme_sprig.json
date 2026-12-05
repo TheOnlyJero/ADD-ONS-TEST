@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:thyme_sprig",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_thyme_sprig",
+      "minecraft:display_name": {
+        "value": "item.bramble:thyme_sprig.name"
+      },
+      "minecraft:compostable": {
+        "composting_chance": 30
+      }
+    }
+  }
+}

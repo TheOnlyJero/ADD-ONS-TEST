@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "bramble:herb_roasted_potato"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "bramble:thyme_sprig"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:baked_potato",
+        "count": 2
+      },
+      {
+        "item": "bramble:thyme_sprig"
+      }
+    ],
+    "result": {
+      "item": "bramble:herb_roasted_potato",
+      "count": 2
+    }
+  }
+}

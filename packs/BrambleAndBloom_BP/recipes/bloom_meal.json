@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "bramble:bloom_meal"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "bramble:saffron_threads"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:bone_meal",
+        "count": 2
+      },
+      {
+        "item": "bramble:saffron_threads"
+      }
+    ],
+    "result": {
+      "item": "bramble:bloom_meal",
+      "count": 2
+    }
+  }
+}

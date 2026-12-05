@@ -1,0 +1,25 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:glowcap",
+      "menu_category": {
+        "category": "nature",
+        "group": "minecraft:itemGroup.name.mushroom"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_glowcap",
+      "minecraft:display_name": {
+        "value": "item.bramble:glowcap.name"
+      },
+      "minecraft:block_placer": {
+        "block": "bramble:glowcap",
+        "replace_block_item": true
+      },
+      "minecraft:compostable": {
+        "composting_chance": 65
+      }
+    }
+  }
+}

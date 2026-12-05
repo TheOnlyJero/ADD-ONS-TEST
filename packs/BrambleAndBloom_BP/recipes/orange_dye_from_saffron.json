@@ -1,0 +1,25 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "bramble:orange_dye_from_saffron"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "bramble:saffron_threads"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "bramble:saffron_threads"
+      }
+    ],
+    "result": {
+      "item": "minecraft:orange_dye",
+      "count": 1
+    }
+  }
+}

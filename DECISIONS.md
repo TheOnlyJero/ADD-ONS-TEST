@@ -1,0 +1,25 @@
+# Decisions log
+
+* **Target:** Minecraft Bedrock 26.60 (latest stable on 2026-12-05, released 2026-10-27).
+  `min_engine_version` 1.26.60; scripts use the stable `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0.
+  No beta APIs and no experimental toggles.
+* **Block format_version 1.26.50, not 1.26.60.** 1.26.60 stops accepting single-object `minecraft:collision_box`
+  values and the changelog does not say how boolean values are treated. 1.26.50 keeps the long-documented forms
+  (`false` for plants, one box for the mortar) while still loading in 26.60. Items use 1.26.50 too
+  (`minecraft:use_modifiers` needs ≥ 1.26.50, `minecraft:block_placer` ≥ 1.26.0).
+* **Crops are custom blocks with one `bramble:growth` state (0-3).** Per-stage textures, selection boxes and
+  loot tables come from permutations. Growth, bone meal and hand-harvest run in the `bramble:crop` custom component
+  (custom components v2, registered in `system.beforeEvents.startup`). Wild plants are the same blocks placed
+  at stage 3 by world generation, so a discovery is directly the thing you farm.
+* **World generation** uses stable feature rules in `before_surface_pass` (before trees), so the heightmap is the
+  ground and not the forest canopy. Glowcaps use `underground_pass` with random cave positions; a placement only
+  succeeds on air above stone-type soil.
+* **Sickle harvesting** uses `/loot spawn … mine …` through `Dimension.runCommand`, so neighbours drop exactly what
+  their own loot tables say (vanilla and custom).
+* **Discoveries** are stored per player in a dynamic property and detected from breaking/harvesting the plant or
+  from the item appearing in the inventory (a once-per-second scan), so trades and chests count too.
+* **Art:** every texture is drawn in code with the Codixel pixel core (`tools/textures`): hue-shifted ramps,
+  top-left light, rim light (`P.rimLight`) and a selective outline in the sprite's own darkest ramp colours
+  (`P.selout`). Vanilla Bedrock textures (bedrock-samples) were used only as a style and palette reference.
+  The mortar is a block model, so instead of an outline its faces get a lit top edge and a dark base edge.
+* **Name:** Bramble & Bloom; namespace `bramble`.

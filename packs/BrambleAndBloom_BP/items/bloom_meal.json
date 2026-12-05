@@ -1,0 +1,20 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:bloom_meal",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_bloom_meal",
+      "minecraft:display_name": {
+        "value": "item.bramble:bloom_meal.name"
+      },
+      "bramble:bloom_meal": {
+        "radius": 1
+      }
+    }
+  }
+}

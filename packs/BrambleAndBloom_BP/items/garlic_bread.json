@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "bramble:garlic_bread",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "bramble_garlic_bread",
+      "minecraft:display_name": {
+        "value": "item.bramble:garlic_bread.name"
+      },
+      "minecraft:food": {
+        "nutrition": 7,
+        "saturation_modifier": 0.7
+      },
+      "minecraft:use_animation": "eat",
+      "minecraft:use_modifiers": {
+        "use_duration": 1.6,
+        "movement_modifier": 0.35
+      },
+      "bramble:food_effects": {
+        "effects": [
+          [
+            "resistance",
+            45,
+            0
+          ]
+        ]
+      }
+    }
+  }
+}

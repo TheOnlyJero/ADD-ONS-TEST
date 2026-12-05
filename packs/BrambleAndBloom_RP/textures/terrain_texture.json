@@ -1,0 +1,65 @@
+{
+  "resource_pack_name": "bramble_and_bloom",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "bramble_thyme_stage_0": {
+      "textures": "textures/blocks/bramble/thyme_stage_0"
+    },
+    "bramble_thyme_stage_1": {
+      "textures": "textures/blocks/bramble/thyme_stage_1"
+    },
+    "bramble_thyme_stage_2": {
+      "textures": "textures/blocks/bramble/thyme_stage_2"
+    },
+    "bramble_thyme_stage_3": {
+      "textures": "textures/blocks/bramble/thyme_stage_3"
+    },
+    "bramble_wild_garlic_stage_0": {
+      "textures": "textures/blocks/bramble/wild_garlic_stage_0"
+    },
+    "bramble_wild_garlic_stage_1": {
+      "textures": "textures/blocks/bramble/wild_garlic_stage_1"
+    },
+    "bramble_wild_garlic_stage_2": {
+      "textures": "textures/blocks/bramble/wild_garlic_stage_2"
+    },
+    "bramble_wild_garlic_stage_3": {
+      "textures": "textures/blocks/bramble/wild_garlic_stage_3"
+    },
+    "bramble_saffron_crocus_stage_0": {
+      "textures": "textures/blocks/bramble/saffron_crocus_stage_0"
+    },
+    "bramble_saffron_crocus_stage_1": {
+      "textures": "textures/blocks/bramble/saffron_crocus_stage_1"
+    },
+    "bramble_saffron_crocus_stage_2": {
+      "textures": "textures/blocks/bramble/saffron_crocus_stage_2"
+    },
+    "bramble_saffron_crocus_stage_3": {
+      "textures": "textures/blocks/bramble/saffron_crocus_stage_3"
+    },
+    "bramble_bramble_stage_0": {
+      "textures": "textures/blocks/bramble/bramble_stage_0"
+    },
+    "bramble_bramble_stage_1": {
+      "textures": "textures/blocks/bramble/bramble_stage_1"
+    },
+    "bramble_bramble_stage_2": {
+      "textures": "textures/blocks/bramble/bramble_stage_2"
+    },
+    "bramble_bramble_stage_3": {
+      "textures": "textures/blocks/bramble/bramble_stage_3"
+    },
+    "bramble_chanterelle": {
+      "textures": "textures/blocks/bramble/chanterelle"
+    },
+    "bramble_glowcap": {
+      "textures": "textures/blocks/bramble/glowcap"
+    },
+    "bramble_mortar": {
+      "textures": "textures/blocks/bramble/mortar"
+    }
+  }
+}
